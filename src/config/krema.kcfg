@@ -45,7 +45,7 @@
       <label>Maximum parabolic zoom factor</label>
       <default>1.6</default>
       <min>1.0</min>
-      <max>2.0</max>
+      <max>3.0</max>
     </entry>
 
     <entry name="ZoomStyle" type="Int">

@@ -340,11 +340,11 @@ SettingsPage {
         SliderDelegate {
             id: zoomFactorSlider
             text: i18n("Zoom factor")
-            from: 1.0; to: 2.0; stepSize: 0.1
+            from: 1.0; to: 3.0; stepSize: 0.1
             value: DockSettings.maxZoomFactor
             valueText: i18nc("@label zoom factor", "%1x", value.toFixed(1))
             minLabel: i18nc("@label zoom factor slider minimum", "No zoom")
-            maxLabel: i18nc("@label zoom factor slider maximum", "Double size")
+            maxLabel: i18nc("@label zoom factor slider maximum", "Triple size")
             onMoved: (value) => DockSettings.maxZoomFactor = value
         }
 

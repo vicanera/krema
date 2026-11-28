@@ -894,13 +894,14 @@ Item {
     // Bounce property/value depends on edge direction
     readonly property string _bounceProp: DockView.isVertical ? "x" : "y"
     readonly property real _bounceTarget: {
+        const d = Math.round(DockSettings.iconSize * 0.45)
         switch (DockView.edge) {
-        case 0: return 8    // Top: bounce down
-        case 1: return -8   // Bottom: bounce up
-        case 2: return 8    // Left: bounce right
-        case 3: return -8   // Right: bounce left
+        case 0: return d    // Top: bounce down
+        case 1: return -d   // Bottom: bounce up
+        case 2: return d    // Left: bounce right
+        case 3: return -d   // Right: bounce left
         }
-        return -8
+        return -d
     }
 
     SequentialAnimation {
@@ -910,17 +911,13 @@ Item {
         NumberAnimation {
             target: bounceTranslate; property: dockItem._bounceProp
             to: dockItem._bounceTarget
-            duration: dockItem._finishingBounce
-                ? Kirigami.Units.longDuration * 0.85
-                : Kirigami.Units.longDuration
+            duration: dockItem._finishingBounce ? 280 : 330
             easing.type: Easing.OutQuad
         }
         NumberAnimation {
             target: bounceTranslate; property: dockItem._bounceProp
             to: 0
-            duration: dockItem._finishingBounce
-                ? Kirigami.Units.longDuration * 0.85
-                : Kirigami.Units.longDuration
+            duration: dockItem._finishingBounce ? 280 : 330
             easing.type: Easing.InQuad
         }
 
